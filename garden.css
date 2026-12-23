@@ -124,7 +124,6 @@ footer.page small { font-family: 'Geist Mono', monospace; font-size: 11px; color
 
 @media (max-width: 860px) {
   .nav { padding: 14px 16px; }
-  .nav ul li.hide-sm { display: none; }
   .nav a.l, .nav button.l { padding: 7px 8px; font-size: 12.5px; white-space: nowrap; }
   .nav button.mode .mt { display: none; }
   .nav ul { gap: 2px; }
@@ -136,6 +135,14 @@ footer.page small { font-family: 'Geist Mono', monospace; font-size: 11px; color
   section.block { padding: 46px 0; }
   footer.page { padding: 40px 20px 50px; }
 }
+@media (max-width: 520px) {
+  /* all five links have to fit on a phone, so the flower-style toggle gives up its spot */
+  .nav { padding: 14px 12px; }
+  .nav ul li.mode-item { display: none; }
+  .nav ul { gap: 0; }
+  .nav a.l { padding: 7px 6px; font-size: 12px; }
+}
+@media (max-width: 359px) { .nav a.l { padding: 7px 4px; font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) {
   .fl .p, .fl .c, .fl .st, .fl .stem, .fl .leaf, .reveal, header.page h1 .w, .lede, .hint { transition: none !important; animation: none !important; opacity: 1 !important; }
   .sway, .fl.open .petals, .fl .c .ring { animation: none !important; }

@@ -332,6 +332,40 @@
         col: COLS[(Math.random()*COLS.length)|0], g: GL.charAt((Math.random()*GL.length)|0), burst: !!burst, life: 1 };
     }
     size(); addEventListener('resize', size);
+
+    // petals fade out near words so they never sit behind something you are reading.
+    // text boxes are measured per line, in page coordinates (the nav is fixed, so it stays in screen coordinates)
+    var CLEAR = 12, FADE = 34, words = [], fixedWords = [], timer = 0;
+    function measure(){
+      timer = 0; words = []; fixedWords = [];
+      [['header.page, main, footer.page', words, scrollX, scrollY], ['.nav', fixedWords, 0, 0]].forEach(function(g){
+        document.querySelectorAll(g[0]).forEach(function(root){
+          var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), range = document.createRange(), node;
+          while((node = walk.nextNode())){
+            if(!node.nodeValue.trim()) continue;
+            range.selectNodeContents(node);
+            var rs = range.getClientRects();
+            for(var i = 0; i < rs.length; i++) if(rs[i].width) g[1].push([rs[i].left + g[2], rs[i].top + g[3], rs[i].right + g[2], rs[i].bottom + g[3]]);
+          }
+        });
+      });
+    }
+    function remeasure(){ if(!timer) timer = setTimeout(measure, 150); }
+    ['resize', 'scroll', 'load', 'click'].forEach(function(n){ addEventListener(n, remeasure, { passive: true }); });
+    ['animationend', 'transitionend'].forEach(function(n){ document.addEventListener(n, remeasure); });
+    if(document.fonts) document.fonts.ready.then(remeasure);
+    function nearest(rects, x, y, best){
+      for(var i = 0; i < rects.length; i++){
+        var r = rects[i], dx = Math.max(r[0] - x, 0, x - r[2]), dy = Math.max(r[1] - y, 0, y - r[3]);
+        if(dx < best && dy < best) best = Math.min(best, Math.hypot(dx, dy));
+      }
+      return best;
+    }
+    function clearance(x, y){
+      var d = nearest(words, x + scrollX, y + scrollY, nearest(fixedWords, x, y, CLEAR + FADE));
+      return Math.max(0, Math.min(1, (d - CLEAR)/FADE));
+    }
+    measure();
     var base = W < 700 ? 14 : 30;
     for(var i = 0; i < base; i++) list.push(make(Math.random()*W, Math.random()*H));
     addEventListener('pointermove', function(e){ mouse.vx = e.clientX - mouse.x; mouse.vy = e.clientY - mouse.y; mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
@@ -350,7 +384,9 @@
         p.x += p.vx; p.y += p.vy;
         if(p.burst){ p.life -= .004; if(p.life <= 0 || p.y > H + 30){ list.splice(i, 1); continue; } }
         else if(p.y > H + 20 || p.x < -40 || p.x > W + 40){ p.x = Math.random()*W; p.y = -20; p.vy = Math.random()*.6 + .35; p.vx = 0; }
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = .7*p.life;
+        var see = clearance(p.x, p.y);
+        if(see <= 0) continue;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = .7*p.life*see;
         if(MODE === 'stitch'){
           var s = p.r*.35; ctx.lineWidth = 2; ctx.strokeStyle = p.col;
           ctx.beginPath(); ctx.moveTo(-s, -s); ctx.lineTo(s, s); ctx.moveTo(s, -s); ctx.lineTo(-s, s); ctx.stroke();
@@ -369,7 +405,7 @@
     var ul = document.querySelector('.nav ul');
     if(!ul) return;
     var li = document.createElement('li'), b = document.createElement('button');
-    b.className = 'l mode'; b.type = 'button';
+    li.className = 'mode-item'; b.className = 'l mode'; b.type = 'button';
     function label(){ b.innerHTML = MODE === 'stitch' ? '✕<span class="mt"> stitch</span>' : '⌗<span class="mt"> ascii</span>'; b.title = 'Switch the flowers to ' + (MODE === 'stitch' ? 'ASCII characters' : 'cross-stitch'); b.setAttribute('aria-label', b.title); }
     label();
     b.addEventListener('click', function(){

@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Projects · Sharon Kodali</title>
 <meta name="description" content="Projects by Sharon Kodali: a Raft key-value store in Go, a real-time shuttle tracker, satellite damage segmentation, an LLM resume tool, and more."/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Sharon Kodali"/>
+<meta property="og:title" content="Projects · Sharon Kodali"/>
+<meta property="og:description" content="Projects by Sharon Kodali: a Raft key-value store in Go, a real-time shuttle tracker, satellite damage segmentation, an LLM resume tool, and more."/>
+<meta property="og:url" content="https://sharon-kodali-portfolio.vercel.app/projects.html"/>
+<meta property="og:image" content="https://sharon-kodali-portfolio.vercel.app/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="A pink water lily made of text characters above the words: hi, i'm sharon"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="garden.css"/>
@@ -71,7 +83,7 @@
     <li><a class="l" href="experience.html">experience</a></li>
     <li><a class="l" href="projects.html" aria-current="page">projects</a></li>
     <li><a class="l" href="about.html">about</a></li>
-    <li class="hide-sm"><a class="l" href="contact.html">contact</a></li>
+    <li><a class="l" href="contact.html">contact</a></li>
     <li><a class="l cv" href="Kodali,Sharon-RESUME.pdf" target="_blank" rel="noopener">résumé ↗</a></li>
   </ul>
 </nav>
@@ -115,7 +127,7 @@
         <div class="bloom" data-flower="poppy"></div>
         <span class="num">02 · DATA</span>
         <h3>TritonETA</h3>
-        <p>A real-time UCSD shuttle tracker. A GitHub Actions pipeline polls a live GPS feed every 15 to 30 seconds, and a geospatial matcher derives the arrival-delay signal the feed doesn't have.</p>
+        <p>A 3-person team project, still in progress, to predict when UCSD shuttles will really arrive. The data pipeline is running: GitHub Actions polls a live GPS feed about every 20 seconds, and a geospatial matcher derives the arrival-delay signal the feed doesn't have.</p>
         <div class="stats"><div><b>180K</b><span>GPS pings collected</span></div><div><b>16</b><span>dbt models</span></div><div><b>63%</b><span>of stops on time</span></div></div>
         <div class="foot"><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">DuckDB</span><span class="chip">dbt</span></div>
           <div class="links"><a class="btnlink" href="https://github.com/sharonkodali/tritoneta" target="_blank" rel="noopener">code ↗</a></div></div>
@@ -125,7 +137,7 @@
         <div class="bloom" data-flower="cosmos"></div>
         <span class="num">03 · ML</span>
         <h3>xView2 Damage Segmentation</h3>
-        <p>A PyTorch U-Net that segments per-building disaster damage from pre and post satellite images. Pixel accuracy was misleading (92.8% of pixels are background), so I scored it with building-level F1.</p>
+        <p>My part of an ACM AI team project: a PyTorch U-Net that segments per-building disaster damage from pre and post satellite images. Pixel accuracy was misleading (92.8% of pixels are background), so I scored it with building-level F1.</p>
         <div class="stats"><div><b>0.475</b><span>damage macro F1</span></div><div><b>2.6×</b><span>the 0.185 baseline</span></div><div><b>42</b><span>tests in CI</span></div></div>
         <div class="foot"><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">U-Net</span></div>
           <div class="links"><a class="btnlink" href="https://github.com/sharonkodali/xview2-damage-segmentation" target="_blank" rel="noopener">code ↗</a></div></div>
@@ -136,7 +148,7 @@
         <span class="num">04 · LLM APP</span>
         <h3>ResumeTailor</h3>
         <p>A full-stack LLM app that tailors resumes to job posts by rewriting LaTeX bullets in place, so the document never breaks. A relevance score checks the model's output before it's trusted.</p>
-        <div class="stats"><div><b>83%</b><span>faster tailoring</span></div><div><b>96</b><span>backend tests</span></div><div><b>45%</b><span>lower latency</span></div></div>
+        <div class="stats"><div><b>96</b><span>backend tests</span></div><div><b>18</b><span>REST endpoints</span></div></div>
         <div class="foot"><div class="chips"><span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">OpenAI API</span></div>
           <div class="links"><a class="btnlink solid" href="https://resume-tailor-seven-zeta.vercel.app" target="_blank" rel="noopener">live demo ↗</a><a class="btnlink" href="https://github.com/sharonkodali/ResumeTailor" target="_blank" rel="noopener">code ↗</a></div></div>
       </article>
@@ -157,9 +169,6 @@
         <article class="row reveal" data-tags="web" data-hover-root><div class="ic" data-flower="cosmos" data-bloom="hover"></div>
           <div><h4>UCSD Deadlines</h4><p>A browser extension that pulls Canvas assignments through the Planner API, with no stored credentials, into Today, List and Week views.</p></div>
           <div class="links"><a class="btnlink" href="https://github.com/sharonkodali/ucsd-deadlines" target="_blank" rel="noopener">code ↗</a></div></article>
-        <article class="row reveal" data-tags="ml" data-hover-root><div class="ic" data-flower="iris" data-bloom="hover"></div>
-          <div><h4>Language Model from Scratch</h4><p>An autograd engine and language model in pure NumPy with hand-derived backprop. Validation loss from 10.5 to 1.45 with no ML frameworks.</p></div>
-          <div class="links"><span class="soon">code soon</span></div></article>
         <article class="row reveal" data-tags="sys" data-hover-root><div class="ic" data-flower="poppy" data-bloom="hover"></div>
           <div><h4>B+ Tree Index</h4><p>A database index in C++ with search, insertion and node splits that keep the tree balanced under any insertion order.</p></div>
           <div class="links"></div></article>
